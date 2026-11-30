@@ -1,6 +1,6 @@
 // 1. حركة الكتابة للعناوين الوصفية
 const roles = [
-  "مبرمجة وعلوم حاسب",
+  "مبرمجة وعلوم حاسب آلي",
 ];
 
 const typedEl = document.getElementById("typedRole");
