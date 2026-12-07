@@ -105,41 +105,39 @@ body {
   gap: 0.6rem;
 }
 
-.lang-btn {
+.lang-btn,
+.theme-btn,
+.menu-btn {
   height: 38px;
-  padding: 0 0.85rem;
   border-radius: 10px;
   border: 1px solid var(--border-soft);
   background: var(--bg-card);
   color: var(--text-main);
   font-family: inherit;
-  font-size: 0.85rem;
   font-weight: 700;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
-.lang-btn:hover {
-  border-color: var(--accent);
-  transform: translateY(-1px);
+.lang-btn {
+  padding: 0 0.85rem;
+  font-size: 0.85rem;
 }
 
 .theme-btn,
 .menu-btn {
   width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  border: 1px solid var(--border-soft);
-  background: var(--bg-card);
-  color: var(--text-main);
-  cursor: pointer;
   font-size: 1rem;
-  display: grid;
-  place-items: center;
 }
 
-.menu-btn {
-  display: none;
+.lang-btn:hover,
+.theme-btn:hover,
+.menu-btn:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
 }
 
 /* الواجهة الرئيسية */
