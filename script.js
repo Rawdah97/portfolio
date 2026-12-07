@@ -126,6 +126,12 @@ function renderProjects(filterCategory) {
   while (projectsGrid.firstChild) {
     projectsGrid.removeChild(projectsGrid.firstChild);
   }
+  const baseList = projectsData.filter(
+    (project) =>
+      project.id !== "portfolio" &&
+      project.title !== "الموقع الشخصي (Portfolio)" &&
+      project.titleEn !== "Personal Portfolio"
+  );
 
   const filtered = filterCategory === "الكل"
     ? projectsData
