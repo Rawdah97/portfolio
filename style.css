@@ -550,14 +550,48 @@ html[dir="ltr"] .section h2 {
   font-size: 1rem;
 }
 
-.lang-btn:hover,
-.theme-btn:hover,
-.menu-btn:hover {
-  border-color: var(--accent);
-  transform: translateY(-1px);
+/* ضبط أزرار الشريط العلوي وإخفاء أيقونة الجوال على اللابتوب */
+.lang-btn,
+.theme-btn,
+.menu-btn {
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid var(--border-soft);
+  background: var(--bg-card);
+  color: var(--text-main);
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
-/* بطاقة المشروع بنمط معاينة ورابط تفاصيل */
+.lang-btn {
+  display: inline-flex;
+  padding: 0 0.85rem;
+  font-size: 0.85rem;
+}
+
+.theme-btn {
+  display: inline-flex;
+  width: 38px;
+  font-size: 1rem;
+}
+
+.menu-btn {
+  display: none;
+  width: 38px;
+  font-size: 1rem;
+}
+
+@media (max-width: 900px) {
+  .menu-btn {
+    display: inline-flex;
+  }
+}
+
+/* ضبط حجم الصورة داخل بطاقة المشروع */
 .project-card-rich {
   padding: 0;
   overflow: hidden;
@@ -565,18 +599,24 @@ html[dir="ltr"] .section h2 {
 
 .project-thumb {
   width: 100%;
-  height: 170px;
+  height: 180px;
+  max-height: 180px;
   background: var(--bg-surface);
   border-bottom: 1px solid var(--border-soft);
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   overflow: hidden;
 }
 
 .project-thumb img {
   width: 100%;
   height: 100%;
+  max-width: 100%;
+  max-height: 100%;
   object-fit: cover;
+  object-position: top center;
+  display: block;
 }
 
 .project-thumb-fallback {
@@ -630,43 +670,5 @@ html[dir="ltr"] .section h2 {
 
 .project-detail-link:hover {
   text-decoration: underline;
-}
-
-/* صفحة تفاصيل المشروع */
-.details-page {
-  min-height: 70vh;
-}
-
-.details-top-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
-  flex-wrap: wrap;
-}
-
-.details-card {
-  gap: 0.9rem;
-}
-
-.details-title {
-  font-size: clamp(1.5rem, 3vw, 2.1rem);
-  font-weight: 800;
-}
-
-.details-summary {
-  font-size: 1rem;
-}
-
-.details-sub-heading {
-  font-size: 1.15rem !important;
-  font-weight: 700 !important;
-  margin-top: 0.6rem !important;
-  margin-bottom: 0.3rem !important;
-  border-right: none !important;
-  border-left: none !important;
-  padding-right: 0 !important;
-  padding-left: 0 !important;
 }
 }
