@@ -1,8 +1,6 @@
 // 1. حركة الكتابة للعناوين الوصفية
 const roles = [
-  "مبرمجة وعلوم حاسب",
-  "مصممة UI/UX في Figma",
-  "مهتمة بتطوير الويب والواجهات"
+  "مبرمجة وعلوم حاسب"
 ];
 
 const typedEl = document.getElementById("typedRole");
