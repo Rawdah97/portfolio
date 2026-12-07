@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>بورتفوليو | روضة الزويهري</title>
+  <title data-i18n="pageTitle">بورتفوليو | روضة الزويهري</title>
 
   <!-- وسوم بطاقة المعاينة عند مشاركة الرابط -->
   <meta property="og:title" content="بورتفوليو | روضة الزويهري" />
@@ -27,16 +27,19 @@
     </a>
 
     <nav class="nav-links" id="navLinks">
-      <a href="#hero">الرئيسية</a>
-      <a href="#about-me">نبذة عني </a>
-      <a href="#skills">المهارات</a>
-      <a href="#projects">المشاريع</a>
-      <a href="#certificates">الشهادات</a>
-      <a href="#contact">تواصل معي</a>
+      <a href="#hero" data-i18n="navHome">الرئيسية</a>
+      <a href="#about-me" data-i18n="navAbout">نبذة عني</a>
+      <a href="#skills" data-i18n="navSkills">المهارات</a>
+      <a href="#projects" data-i18n="navProjects">المشاريع</a>
+      <a href="#certificates" data-i18n="navCerts">الشهادات</a>
+      <a href="#contact" data-i18n="navContact">تواصل معي</a>
     </nav>
 
     <div class="nav-actions">
-      <button class="theme-btn " id="themeToggle" type="button" title="تبديل الوضع الفاتح والداكن" aria-label="تبديل الوضع الفاتح والداكن">
+      <button class="lang-btn" id="langToggle" type="button" title="Switch Language" aria-label="تبديل اللغة العربية والإنجليزية">
+        English
+      </button>
+      <button class="theme-btn" id="themeToggle" type="button" title="تبديل الوضع الفاتح والداكن" aria-label="تبديل الوضع الفاتح والداكن">
         ☀️
       </button>
       <button class="menu-btn" id="menuBtn" type="button" aria-label="القائمة">
@@ -49,37 +52,37 @@
     <!-- الواجهة الرئيسية -->
     <section id="hero" class="hero-showcase">
       <div class="hero-content">
-        <div class="welcome-pill">مرحباً بك في عالمي </div>
+        <div class="welcome-pill" data-i18n="welcomePill">مرحباً بك في عالمي</div>
 
-        <p class="greeting">أهلاً، أنا</p>
-        <h1 class="hero-name">روضة الزويهري</h1>
+        <p class="greeting" data-i18n="greeting">أهلاً، أنا</p>
+        <h1 class="hero-name" data-i18n="heroName">روضة الزويهري</h1>
 
         <div class="typed-line">
-          <span id="typedRole"> مبرمجة وعلوم حاسب آلي </span>
+          <span id="typedRole" data-i18n="roleTitle">مبرمجة وعلوم حاسب آلي</span>
         </div>
 
-        <p class="hero-desc">
+        <p class="hero-desc" data-i18n="heroDesc">
           شغوفة بالبرمجة وتصميم واجهات وتجربة المستخدم (UI/UX) اشارك هنا اول مشاريعي وتجاربي التطبيقية في هذا المجال
         </p>
 
         <div class="hero-buttons">
-          <a href="#projects" class="btn btn-primary">شاهد أعمالي ←</a>
-          <a href="#skills" class="btn btn-dark">مهاراتي وشهاداتي</a>
-          <a href="#contact" class="btn btn-outline">تواصل معي</a>
+          <a href="#projects" class="btn btn-primary" data-i18n="btnProjects">شاهد أعمالي ←</a>
+          <a href="#skills" class="btn btn-dark" data-i18n="btnSkills">مهاراتي وشهاداتي</a>
+          <a href="#contact" class="btn btn-outline" data-i18n="btnContact">تواصل معي</a>
         </div>
 
         <div class="stats-row">
           <div class="stat-item">
             <span class="stat-number">2</span>
-            <span class="stat-label">مشاريع وتصاميم</span>
+            <span class="stat-label" data-i18n="stat1">مشاريع وتصاميم</span>
           </div>
           <div class="stat-item">
             <span class="stat-number">+8</span>
-            <span class="stat-label">شهادات ودورات</span>
+            <span class="stat-label" data-i18n="stat2">شهادات ودورات</span>
           </div>
           <div class="stat-item">
             <span class="stat-number">UI/UX &amp; CS</span>
-            <span class="stat-label">برمجة وتصميم واجهات</span>
+            <span class="stat-label" data-i18n="stat3">برمجة وتصميم واجهات</span>
           </div>
         </div>
       </div>
@@ -100,9 +103,9 @@
 
     <!-- قسم عني -->
     <section id="about-me" class="section">
-      <h2>نبذة عني</h2>
+      <h2 data-i18n="aboutTitle">نبذة عني</h2>
       <div class="card">
-        <p>
+        <p data-i18n="aboutText">
           خريجة ومتخصصة في البرمجة وعلوم الحاسب، أمتلك شغفاً ببناء الحلول البرمجية وتصميم تجارب مستخدم سهلة وجذابة باستخدام Figma وتقنيات الويب الحديثة أسعى دائماً لتطوير مهاراتي التقنية والمساهمة في مشاريع ذات أثر واضح
         </p>
       </div>
@@ -110,10 +113,10 @@
 
     <!-- قسم المهارات -->
     <section id="skills" class="section">
-      <h2>المهارات</h2>
+      <h2 data-i18n="skillsTitle">المهارات</h2>
       <div class="grid">
         <div class="card">
-          <h3>البرمجة وتطوير الويب</h3>
+          <h3 data-i18n="skillCat1">البرمجة وتطوير الويب</h3>
           <ul class="tags">
             <li>Python</li>
             <li>Java</li>
@@ -124,69 +127,69 @@
         </div>
 
         <div class="card">
-          <h3>تصميم الواجهات وتجربة المستخدم</h3>
+          <h3 data-i18n="skillCat2">تصميم الواجهات وتجربة المستخدم</h3>
           <ul class="tags">
             <li>Figma</li>
             <li>UI/UX Design</li>
             <li>Interactive Prototyping</li>
-            <li>تصميم الهوية البصرية</li>
+            <li data-i18n="tagBrand">تصميم الهوية البصرية</li>
           </ul>
         </div>
 
         <div class="card">
-          <h3>الأدوات وسير العمل</h3>
+          <h3 data-i18n="skillCat3">الأدوات وسير العمل</h3>
           <ul class="tags">
             <li>Git &amp; GitHub</li>
             <li>VS Code</li>
             <li>Postman</li>
-            <li>Excel &amp; Word</li>
+            <li data-i18n="tagOffice">Excel &amp; Word</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- قسم المشاريع (فارغ هنا ويُعبأ تلقائياً من projects.js بدون تكرار) -->
+    <!-- قسم المشاريع -->
     <section id="projects" class="section">
-      <h2>المشاريع</h2>
+      <h2 data-i18n="projectsTitle">المشاريع</h2>
       <div class="filter-bar" id="filterBar">
-        <button class="filter-btn active" data-filter="الكل" type="button">الكل</button>
-        <button class="filter-btn" data-filter="UI/UX" type="button">UI/UX</button>
-        <button class="filter-btn" data-filter="ويب" type="button">ويب</button>
-        <button class="filter-btn" data-filter="جافا وبرمجة" type="button">جافا وبرمجة</button>
+        <button class="filter-btn active" data-filter="الكل" data-i18n="filterAll" type="button">الكل</button>
+        <button class="filter-btn" data-filter="UI/UX" data-i18n="filterUiux" type="button">UI/UX</button>
+        <button class="filter-btn" data-filter="ويب" data-i18n="filterWeb" type="button">ويب</button>
+        <button class="filter-btn" data-filter="جافا وبرمجة" data-i18n="filterProg" type="button">جافا وبرمجة</button>
       </div>
       <div class="grid" id="projectsGrid"></div>
     </section>
 
     <!-- قسم الشهادات -->
     <section id="certificates" class="section">
-      <h2>الشهادات والدورات</h2>
+      <h2 data-i18n="certsTitle">الشهادات والدورات</h2>
       <div class="grid">
         <article class="card">
-          <h3>مقدمة في واجهات برمجة التطبيقات (APIs)</h3>
-          <p class="org">وزارة الاتصالات وتقنية المعلومات / مهارات المستقبل</p>
-          <p class="desc">التعامل مع بروتوكول HTTP، عمليات CRUD، صيغ JSON/XML، واختبار الواجهات باستخدام Postman.</p>
+          <h3 data-i18n="cert1Title">مقدمة في واجهات برمجة التطبيقات (APIs)</h3>
+          <p class="org" data-i18n="cert1Org">وزارة الاتصالات وتقنية المعلومات / مهارات المستقبل</p>
+          <p class="desc" data-i18n="cert1Desc">التعامل مع بروتوكول HTTP، عمليات CRUD، صيغ JSON/XML، واختبار الواجهات باستخدام Postman.</p>
         </article>
 
         <article class="card">
-          <h3>برمجة Java 102</h3>
-          <p class="org">منصة سطر التعليمية</p>
-          <p class="desc">تطبيق مفاهيم البرمجة كائنية التوجه وبناء البرامج بلغة جافا.</p>
+          <h3 data-i18n="cert2Title">برمجة Java 102</h3>
+          <p class="org" data-i18n="cert2Org">منصة سطر التعليمية</p>
+          <p class="desc" data-i18n="cert2Desc">تطبيق مفاهيم البرمجة كائنية التوجه وبناء البرامج بلغة جافا.</p>
         </article>
 
         <article class="card">
-          <h3>تصميم واجهات وتجربة المستخدم (UI/UX)</h3>
-          <p class="org">منصة سطر ونادي الحاسبات بجامعة أم القرى</p>
-          <p class="desc">أساسيات تجربة المستخدم وبناء النماذج الأولية التفاعلية في Figma.</p>
+          <h3 data-i18n="cert3Title">تصميم واجهات وتجربة المستخدم (UI/UX)</h3>
+          <p class="org" data-i18n="cert3Org">منصة سطر ونادي الحاسبات بجامعة أم القرى</p>
+          <p class="desc" data-i18n="cert3Desc">أساسيات تجربة المستخدم وبناء النماذج الأولية التفاعلية في Figma.</p>
         </article>
       </div>
     </section>
 
     <!-- قسم التواصل -->
     <section id="contact" class="section contact-box">
-      <h2>تواصل معي</h2>
-      <p>يسعدني تواصلكم وأرحب دائماً بالأفكار الجديدة والتجارب الملهمة</p>
+      <h2 data-i18n="contactTitle">تواصل معي</h2>
+      <p data-i18n="contactDesc">يسعدني تواصلكم وأرحب دائماً بالأفكار الجديدة والتجارب الملهمة</p>
       <div class="hero-buttons">
-        <a href="mailto:rawdahalzuwyhiri@gmail.com" class="btn btn-primary">البريد الإلكتروني</a>
+        <a href="mailto:rawdahalzuwyhiri@gmail.com" class="btn btn-primary" data-i18n="btnEmail">البريد الإلكتروني</a>
         <a href="https://www.linkedin.com/in/rawdah-alzuwayhiri-663bbb193?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" rel="noopener noreferrer" class="btn btn-outline">LinkedIn</a>
         <a href="https://github.com/Rawdah97" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub</a>
       </div>
@@ -194,7 +197,7 @@
   </main>
 
   <footer class="footer">
-    <p>© 2026 روضة الزويهري — جميع الحقوق محفوظة</p>
+    <p data-i18n="footerText">©️ 2026 روضة الزويهري — جميع الحقوق محفوظة</p>
   </footer>
 
   <script src="projects.js"></script>
