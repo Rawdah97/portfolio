@@ -1,1 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="detailPageTitle">تفاصيل المشروع | روضة الزويهري</title>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="index.html" class="brand">
+      <span class="brand-dot"></span>
+      <span>Portfolio</span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html#hero" data-i18n="navHome">الرئيسية</a>
+      <a href="index.html#about-me" data-i18n="navAbout">نبذة عني</a>
+      <a href="index.html#skills" data-i18n="navSkills">المهارات</a>
+      <a href="index.html#projects" data-i18n="navProjects">المشاريع</a>
+      <a href="index.html#certificates" data-i18n="navCerts">الشهادات</a>
+      <a href="index.html#contact" data-i18n="navContact">تواصل معي</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="lang-btn" id="langToggle" type="button" title="Switch Language" aria-label="تبديل اللغة العربية والإنجليزية">
+        English
+      </button>
+      <button class="theme-btn" id="themeToggle" type="button" title="تبديل الوضع الفاتح والداكن" aria-label="تبديل الوضع الفاتح والداكن">
+        ☀️
+      </button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="القائمة">
+        ☰
+      </button>
+    </div>
+  </header>
+
+  <main class="section details-page">
+    <div id="projectDetailsContainer"></div>
+  </main>
+
+  <footer class="footer">
+    <p data-i18n="footerText">©️ 2026 روضة الزويهري — جميع الحقوق محفوظة</p>
+  </footer>
+
+  <script src="projects.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
