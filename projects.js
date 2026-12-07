@@ -15,21 +15,5 @@ const projectsData = [
     highlights: ["تصميم واجهات تطبيق", "نماذج أولية تفاعلية", "تنظيم تجربة المستخدم"],
     highlightsEn: ["Mobile UI Screens", "Interactive Prototypes", "User Flow Structure"],
     demoUrl: "https://Rawdah97.github.io/portfolio/"
-  }, {
-    id: "portfolio",
-    num: "02",
-    title: "الموقع الشخصي (Portfolio)",
-    titleEn: "Personal Portfolio",
-    description: "تطوير وتصميم موقع شخصي متجاوب لعرض المشاريع البرمجية والتصميمية والمهارات والشهادات.",
-    descriptionEn: "Responsive personal portfolio website showcasing programming and design projects, skills, and certificates.",
-    details: "مبني بـ HTML وCSS وJavaScript مع دعم اللغة العربية والإنجليزية، الوضع الداكن والفاتح، وتصفية المشاريع وصفحة تفاصيل مخصصة لكل مشروع.",
-    detailsEn: "Built with HTML, CSS, and JavaScript featuring Arabic/English switching, dark/light theme, project filtering, and dedicated project detail views.",
-    image: "images/preview.png",
-    category: "ويب",
-    categoryLabelEn: "Web",
-    tags: "HTML • CSS • JS",
-    highlights: ["دعم عربي / إنجليزي", "وضع داكن وفاتح محفوظ", "تصفية فورية للمشاريع"],
-    highlightsEn: ["Arabic / English Toggle", "Saved Dark & Light Mode", "Instant Project Filtering"],
-    demoUrl: "https://Rawdah97.github.io/portfolio/"
-  }
+  }, 
 ];
