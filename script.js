@@ -146,7 +146,9 @@ function renderProjects(filterCategory) {
       img.alt = currentLang === "en" && project.titleEn ? project.titleEn : project.title;
       img.loading = "lazy";
       img.addEventListener("error", () => {
-        mediaBox.removeChild(img);
+        while (mediaBox.firstChild) {
+          mediaBox.removeChild(mediaBox.firstChild);
+        }
         const placeholder = document.createElement("span");
         placeholder.className = "project-thumb-fallback";
         placeholder.textContent = project.tags;
