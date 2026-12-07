@@ -646,4 +646,11 @@ html[dir="ltr"] .section h2 {
   .nav-links.open {
     display: flex;
   }
+  /* تطبيق الخط الكلاسيكي على شعار الهيدر */
+.brand {
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-weight: 800;
+  font-size: 1.35rem;
+  letter-spacing: 0.04em;
+}
 }
