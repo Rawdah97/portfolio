@@ -646,27 +646,28 @@ html[dir="ltr"] .section h2 {
   .nav-links.open {
     display: flex;
   }
-  /* توحيد خط الشعار ليكون بنفس خط باقي الموقع */
+/* توحيد خط الشعار ليكون بنفس خط باقي الموقع */
 body,
 .brand,
+.brand span,
 .hero-name,
 .typed-line,
 .section h2,
 .card h3 {
-  font-family: "Tajawal", "Cairo", system-ui, -apple-system, sans-serif;
+  font-family: "Tajawal", "IBM Plex Sans Arabic", "Cairo", system-ui, -apple-system, sans-serif !important;
 }
 
-.brand {
-  font-weight: 700;
+.brand,
+.brand span {
+  font-weight: 700 !important;
   font-size: 1.15rem;
   letter-spacing: 0.02em;
 }
 
 .hero-name {
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .typed-line {
-  font-weight: 600;
-}
+  font-weight: 700;
 }
