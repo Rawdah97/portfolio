@@ -522,4 +522,151 @@ html[dir="ltr"] .section h2 {
   .nav-links.open {
     display: flex;
   }
+  .lang-btn,
+.theme-btn,
+.menu-btn {
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid var(--border-soft);
+  background: var(--bg-card);
+  color: var(--text-main);
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.lang-btn {
+  padding: 0 0.85rem;
+  font-size: 0.85rem;
+}
+
+.theme-btn,
+.menu-btn {
+  width: 38px;
+  font-size: 1rem;
+}
+
+.lang-btn:hover,
+.theme-btn:hover,
+.menu-btn:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+/* بطاقة المشروع بنمط معاينة ورابط تفاصيل */
+.project-card-rich {
+  padding: 0;
+  overflow: hidden;
+}
+
+.project-thumb {
+  width: 100%;
+  height: 170px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-soft);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.project-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project-thumb-fallback {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 1rem;
+  text-align: center;
+}
+
+.project-card-body {
+  padding: 1.35rem 1.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.55rem;
+}
+
+.project-meta-line {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.project-card-footer {
+  margin-top: auto;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.project-tags-text {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.project-detail-link {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.88rem;
+  white-space: nowrap;
+}
+
+.project-detail-link:hover {
+  text-decoration: underline;
+}
+
+/* صفحة تفاصيل المشروع */
+.details-page {
+  min-height: 70vh;
+}
+
+.details-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.details-card {
+  gap: 0.9rem;
+}
+
+.details-title {
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  font-weight: 800;
+}
+
+.details-summary {
+  font-size: 1rem;
+}
+
+.details-sub-heading {
+  font-size: 1.15rem !important;
+  font-weight: 700 !important;
+  margin-top: 0.6rem !important;
+  margin-bottom: 0.3rem !important;
+  border-right: none !important;
+  border-left: none !important;
+  padding-right: 0 !important;
+  padding-left: 0 !important;
+}
 }
