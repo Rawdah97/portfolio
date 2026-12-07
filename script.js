@@ -2,6 +2,7 @@
 const translations = {
   ar: {
     pageTitle: "بورتفوليو | روضة الزويهري",
+    detailPageTitle: "تفاصيل المشروع | روضة الزويهري",
     langBtn: "English",
     navHome: "الرئيسية",
     navAbout: "نبذة عني",
@@ -33,6 +34,12 @@ const translations = {
     filterUiux: "UI/UX",
     filterWeb: "ويب",
     filterProg: "جافا وبرمجة",
+    projectDetailsLink: "تفاصيل المشروع ←",
+    backToProjects: "← العودة إلى المشاريع",
+    overviewHeading: "نظرة تفصيلية على المشروع",
+    highlightsHeading: "أبرز ما تم إنجازه",
+    openDemoBtn: "فتح رابط المشروع",
+    projectNotFound: "المشروع غير موجود.",
     certsTitle: "الشهادات والدورات",
     cert1Title: "مقدمة في واجهات برمجة التطبيقات (APIs)",
     cert1Org: "وزارة الاتصالات وتقنية المعلومات / مهارات المستقبل",
@@ -50,6 +57,7 @@ const translations = {
   },
   en: {
     pageTitle: "Portfolio | Rawdah Alzuwayhiri",
+    detailPageTitle: "Project Details | Rawdah Alzuwayhiri",
     langBtn: "العربية",
     navHome: "Home",
     navAbout: "About",
@@ -81,6 +89,12 @@ const translations = {
     filterUiux: "UI/UX",
     filterWeb: "Web",
     filterProg: "Java & Programming",
+    projectDetailsLink: "Project Details →",
+    backToProjects: "← Back to Projects",
+    overviewHeading: "Project Overview",
+    highlightsHeading: "Key Highlights",
+    openDemoBtn: "Open Project",
+    projectNotFound: "Project not found.",
     certsTitle: "Certificates & Courses",
     cert1Title: "Introduction to APIs",
     cert1Org: "MCIT / Future Skills",
@@ -105,7 +119,7 @@ const projectsGrid = document.getElementById("projectsGrid");
 const filterButtons = document.querySelectorAll(".filter-btn");
 const langToggle = document.getElementById("langToggle");
 
-// 2. عرض المشاريع من projects.js باستخدام textContent فقط وتفعيل التصفية
+// 2. عرض المشاريع بأسلوب بطاقة مع معاينة ورابط تفاصيل المشروع عبر textContent فقط
 function renderProjects(filterCategory) {
   if (!projectsGrid || typeof projectsData === "undefined") return;
 
@@ -117,9 +131,46 @@ function renderProjects(filterCategory) {
     ? projectsData
     : projectsData.filter((project) => project.category === filterCategory);
 
+  const dict = translations[currentLang] || translations.ar;
+
   filtered.forEach((project) => {
     const card = document.createElement("article");
-    card.className = "card";
+    card.className = "card project-card-rich";
+
+    const mediaBox = document.createElement("div");
+    mediaBox.className = "project-thumb";
+
+    if (project.image) {
+      const img = document.createElement("img");
+      img.src = project.image;
+      img.alt = currentLang === "en" && project.titleEn ? project.titleEn : project.title;
+      img.loading = "lazy";
+      img.addEventListener("error", () => {
+        mediaBox.removeChild(img);
+        const placeholder = document.createElement("span");
+        placeholder.className = "project-thumb-fallback";
+        placeholder.textContent = project.tags;
+        mediaBox.appendChild(placeholder);
+      });
+      mediaBox.appendChild(img);
+    }
+
+    const bodyBox = document.createElement("div");
+    bodyBox.className = "project-card-body";
+
+    const metaRow = document.createElement("div");
+    metaRow.className = "project-meta-line";
+
+    const numSpan = document.createElement("span");
+    numSpan.className = "project-num";
+    numSpan.textContent = `${project.num} /`;
+
+    const catSpan = document.createElement("span");
+    catSpan.className = "project-cat";
+    catSpan.textContent = currentLang === "en" && project.categoryLabelEn ? project.categoryLabelEn : project.category;
+
+    metaRow.appendChild(numSpan);
+    metaRow.appendChild(catSpan);
 
     const title = document.createElement("h3");
     title.textContent = currentLang === "en" && project.titleEn ? project.titleEn : project.title;
@@ -127,18 +178,129 @@ function renderProjects(filterCategory) {
     const desc = document.createElement("p");
     desc.textContent = currentLang === "en" && project.descriptionEn ? project.descriptionEn : project.description;
 
-    const badge = document.createElement("span");
-    badge.className = "badge";
-    badge.textContent = project.tags;
+    const footerRow = document.createElement("div");
+    footerRow.className = "project-card-footer";
 
-    card.appendChild(title);
-    card.appendChild(desc);
-    card.appendChild(badge);
+    const tagsSpan = document.createElement("span");
+    tagsSpan.className = "project-tags-text";
+    tagsSpan.textContent = project.tags;
+
+    const detailsLink = document.createElement("a");
+    detailsLink.className = "project-detail-link";
+    detailsLink.href = `project-details.html?id=${encodeURIComponent(project.id)}`;
+    detailsLink.textContent = dict.projectDetailsLink;
+
+    footerRow.appendChild(tagsSpan);
+    footerRow.appendChild(detailsLink);
+
+    bodyBox.appendChild(metaRow);
+    bodyBox.appendChild(title);
+    bodyBox.appendChild(desc);
+    bodyBox.appendChild(footerRow);
+
+    card.appendChild(mediaBox);
+    card.appendChild(bodyBox);
     projectsGrid.appendChild(card);
   });
 }
 
-// 3. تطبيق اللغة والاتجاه (RTL / LTR)
+// 3. عرض تفاصيل المشروع في صفحة project-details.html
+function renderProjectDetailsPage() {
+  const container = document.getElementById("projectDetailsContainer");
+  if (!container || typeof projectsData === "undefined") return;
+
+  while (container.firstChild) {
+    container.removeChild(container.firstChild);
+  }
+
+  const dict = translations[currentLang] || translations.ar;
+  const params = new URLSearchParams(window.location.search);
+  const projectId = params.get("id");
+  const project = projectsData.find((item) => item.id === projectId) || projectsData[0];
+
+  if (!project) {
+    const msg = document.createElement("p");
+    msg.textContent = dict.projectNotFound;
+    container.appendChild(msg);
+    return;
+  }
+
+  document.title = `${currentLang === "en" && project.titleEn ? project.titleEn : project.title} | ${currentLang === "en" ? "Rawdah Alzuwayhiri" : "روضة الزويهري"}`;
+
+  const topBar = document.createElement("div");
+  topBar.className = "details-top-bar";
+
+  const backLink = document.createElement("a");
+  backLink.href = "index.html#projects";
+  backLink.className = "btn btn-outline";
+  backLink.textContent = dict.backToProjects;
+
+  const metaBadge = document.createElement("span");
+  metaBadge.className = "badge";
+  metaBadge.textContent = `${project.num} / ${currentLang === "en" && project.categoryLabelEn ? project.categoryLabelEn : project.category}`;
+
+  topBar.appendChild(backLink);
+  topBar.appendChild(metaBadge);
+
+  const heroCard = document.createElement("div");
+  heroCard.className = "card details-card";
+
+  const titleEl = document.createElement("h1");
+  titleEl.className = "details-title";
+  titleEl.textContent = currentLang === "en" && project.titleEn ? project.titleEn : project.title;
+
+  const summaryEl = document.createElement("p");
+  summaryEl.className = "details-summary";
+  summaryEl.textContent = currentLang === "en" && project.descriptionEn ? project.descriptionEn : project.description;
+
+  const overviewTitle = document.createElement("h2");
+  overviewTitle.className = "details-sub-heading";
+  overviewTitle.textContent = dict.overviewHeading;
+
+  const overviewText = document.createElement("p");
+  overviewText.textContent = currentLang === "en" && project.detailsEn ? project.detailsEn : project.details;
+
+  const highlightsTitle = document.createElement("h2");
+  highlightsTitle.className = "details-sub-heading";
+  highlightsTitle.textContent = dict.highlightsHeading;
+
+  const highlightsList = document.createElement("ul");
+  highlightsList.className = "tags";
+  const highlightsArr = currentLang === "en" && project.highlightsEn ? project.highlightsEn : (project.highlights || []);
+  highlightsArr.forEach((item) => {
+    const li = document.createElement("li");
+    li.textContent = item;
+    highlightsList.appendChild(li);
+  });
+
+  const actionRow = document.createElement("div");
+  actionRow.className = "hero-buttons";
+  actionRow.style.marginTop = "1.2rem";
+  actionRow.style.marginBottom = "0";
+
+  if (project.demoUrl) {
+    const demoBtn = document.createElement("a");
+    demoBtn.href = project.demoUrl;
+    demoBtn.target = "_blank";
+    demoBtn.rel = "noopener noreferrer";
+    demoBtn.className = "btn btn-primary";
+    demoBtn.textContent = dict.openDemoBtn;
+    actionRow.appendChild(demoBtn);
+  }
+
+  heroCard.appendChild(titleEl);
+  heroCard.appendChild(summaryEl);
+  heroCard.appendChild(overviewTitle);
+  heroCard.appendChild(overviewText);
+  heroCard.appendChild(highlightsTitle);
+  heroCard.appendChild(highlightsList);
+  heroCard.appendChild(actionRow);
+
+  container.appendChild(topBar);
+  container.appendChild(heroCard);
+}
+
+// 4. تطبيق اللغة والاتجاه (RTL / LTR)
 function applyLanguage(lang) {
   currentLang = lang === "en" ? "en" : "ar";
   localStorage.setItem("portfolio-lang", currentLang);
@@ -159,6 +321,7 @@ function applyLanguage(lang) {
   }
 
   renderProjects(currentFilter);
+  renderProjectDetailsPage();
 }
 
 applyLanguage(currentLang);
@@ -178,7 +341,7 @@ filterButtons.forEach((btn) => {
   });
 });
 
-// 4. تبديل الوضع الفاتح والداكن مع الحفظ في localStorage
+// 5. تبديل الوضع الفاتح والداكن مع الحفظ في localStorage
 const themeToggle = document.getElementById("themeToggle");
 const savedTheme = localStorage.getItem("portfolio-theme");
 
@@ -195,7 +358,7 @@ if (themeToggle) {
   });
 }
 
-// 5. قائمة الجوال
+// 6. قائمة الجوال
 const menuBtn = document.getElementById("menuBtn");
 const navLinks = document.getElementById("navLinks");
 
