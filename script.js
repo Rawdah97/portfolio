@@ -4,36 +4,9 @@ const roles = [
 ];
 
 const typedEl = document.getElementById("typedRole");
-let roleIndex = 0;
-let charIndex = roles[0].length;
-let deleting = false;
-
-function typeEffect() {
-  if (!typedEl) return;
-  const current = roles[roleIndex];
-
-  if (!deleting) {
-    charIndex++;
-    typedEl.textContent = current.slice(0, charIndex);
-    if (charIndex === current.length) {
-      deleting = true;
-      setTimeout(typeEffect, 1700);
-      return;
-    }
-  } else {
-    charIndex--;
-    typedEl.textContent = current.slice(0, charIndex);
-    if (charIndex === 0) {
-      deleting = false;
-      roleIndex = (roleIndex + 1) % roles.length;
-    }
-  }
-
-  setTimeout(typeEffect, deleting ? 55 : 95);
+if (typedEl) {
+  typedEl.textContent = roles[0];
 }
-
-setTimeout(typeEffect, 1400);
-
 // 2. عرض المشاريع من projects.js باستخدام textContent فقط وتفعيل التصفية
 const projectsGrid = document.getElementById("projectsGrid");
 const filterButtons = document.querySelectorAll(".filter-btn");
