@@ -643,9 +643,11 @@ html[dir="ltr"] .section h2 {
     gap: 1rem;
   }
 
-  .nav-links.open {
+ .nav-links.open {
     display: flex;
   }
+}
+
 /* توحيد خط الشعار ليكون بنفس خط باقي الموقع */
 body,
 .brand,
@@ -670,4 +672,5 @@ body,
 
 .typed-line {
   font-weight: 700;
+}
 }
