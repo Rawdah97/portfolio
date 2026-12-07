@@ -673,4 +673,95 @@ body,
 .typed-line {
   font-weight: 700;
 }
+/* توحيد هرمية أحجام الخط في كامل البورتفوليو مع Tajawal */
+body {
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.brand,
+.brand span {
+  font-size: 1.15rem !important;
+  font-style: normal !important;
+  letter-spacing: 0.03em;
+}
+
+.nav-links a {
+  font-size: 0.95rem;
+}
+
+.welcome-pill,
+.greeting {
+  font-size: 0.9rem;
+}
+
+.hero-name {
+  font-size: clamp(2.2rem, 4.2vw, 3.4rem);
+  line-height: 1.18;
+}
+
+.typed-line {
+  font-size: clamp(1.45rem, 2.8vw, 2.1rem);
+  line-height: 1.3;
+}
+
+.hero-desc {
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.btn,
+.filter-btn {
+  font-size: 0.92rem;
+}
+
+.stat-number {
+  font-size: 1.4rem;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+}
+
+.section h2 {
+  font-size: 1.55rem;
+}
+
+.card h3 {
+  font-size: 1.1rem;
+}
+
+.card p {
+  font-size: 0.92rem;
+}
+
+.tags li,
+.project-tags-text,
+.project-meta-line,
+.badge,
+.project-detail-link {
+  font-size: 0.85rem;
+}
+
+.details-title {
+  font-size: clamp(1.5rem, 3vw, 2.05rem);
+}
+
+.details-summary {
+  font-size: 1rem;
+}
+
+.details-sub-heading {
+  font-size: 1.12rem !important;
+}
+
+@media (max-width: 600px) {
+  body {
+    font-size: 0.95rem;
+  }
+
+  .section h2 {
+    font-size: 1.35rem;
+  }
+}
 }
