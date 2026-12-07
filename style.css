@@ -646,11 +646,27 @@ html[dir="ltr"] .section h2 {
   .nav-links.open {
     display: flex;
   }
-  /* تطبيق الخط الكلاسيكي على شعار الهيدر */
+  /* توحيد خط الشعار ليكون بنفس خط باقي الموقع */
+body,
+.brand,
+.hero-name,
+.typed-line,
+.section h2,
+.card h3 {
+  font-family: "IBM Plex Sans Arabic", "Cairo", system-ui, -apple-system, sans-serif;
+}
+
 .brand {
-  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
-  font-weight: 800;
-  font-size: 1.35rem;
-  letter-spacing: 0.04em;
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.02em;
+}
+
+.hero-name {
+  font-weight: 700;
+}
+
+.typed-line {
+  font-weight: 600;
 }
 }
