@@ -21,18 +21,59 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-<!-- الصفحة الترحيبية -->
-<div id="welcome-screen" class="welcome-overlay">
-  <div class="welcome-content">
-    <div class="welcome-logo">
-      <span>Rh</span>
+<!-- بداية الشاشة الترحيبية -->
+<div id="rz-splash" class="rz-splash" aria-label="شاشة ترحيبية">
+  <canvas id="rz-particles" class="rz-particles"></canvas>
+  <div class="rz-ambient rz-ambient-a"></div>
+  <div class="rz-ambient rz-ambient-b"></div>
+  <div class="rz-grid"></div>
+
+  <div class="rz-stage">
+    <div class="rz-side-card rz-side-left">
+      <span class="rz-dot"></span>
+      <span class="rz-line rz-w80"></span>
+      <span class="rz-line rz-w55"></span>
+      <div class="rz-chip">UI / UX</div>
     </div>
-    <p class="welcome-badge">مرحباً بك في عالمي</p>
-    <h1 class="welcome-title">روضة الزويهري</h1>
-    <p class="welcome-subtitle">مبرمجة وعلوم حاسب آلي | UI/UX</p>
-    <button id="enter-btn" class="enter-button">دخول إلى البورتفوليو</button>
+
+    <div class="rz-portal-wrap">
+      <div class="rz-ring rz-ring-outer"></div>
+      <div class="rz-ring rz-ring-inner"></div>
+      <div class="rz-portal">
+        <div class="rz-portal-beam"></div>
+        <div class="rz-monogram">
+          <img
+            src="images/logo.png"
+            alt="شعار روضة الزويهري"
+            class="rz-logo-img"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';"
+          />
+          <span class="rz-logo-fallback" style="display:none;">Rh</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rz-side-card rz-side-right">
+      <span class="rz-dot"></span>
+      <span class="rz-line rz-w70"></span>
+      <span class="rz-line rz-w90"></span>
+      <div class="rz-chip">CS &amp; Dev</div>
+    </div>
+  </div>
+
+  <div class="rz-copy">
+    <span class="rz-tag">مرحباً بك في عالمي</span>
+    <h1 class="rz-title">روضة الزويهري</h1>
+    <p class="rz-desc">حيث يلتقي الإبداع البرمجي بوضوح التجربة</p>
+  </div>
+
+  <button type="button" id="rz-skip-btn" class="rz-skip">تخطي ⌄</button>
+
+  <div class="rz-progress">
+    <div id="rz-progress-fill" class="rz-progress-fill"></div>
   </div>
 </div>
+<!-- نهاية الشاشة الترحيبية -->
   <!-- شريط التنقل العلوي -->
   <header class="navbar">
     <a href="index.html" class="brand">
