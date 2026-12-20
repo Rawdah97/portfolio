@@ -227,13 +227,14 @@ function renderProjectDetailsPage() {
   const project = projectsData.find((item) => item.id === projectId) || projectsData[0];
 
   if (!project) {
+    
     const msg = document.createElement("p");
     msg.textContent = dict.projectNotFound;
     container.appendChild(msg);
     return;
   }
 
-  document.title = `${currentLang === "en" && project.titleEn ? project.titleEn : project.title} | ${currentLang === "en" ? "Rawdah Alzuwayhiri" : "روضة الزويهري"}`;
+  document.title = `${currentLang === "en" && project.titleEn ? project.titleEn : project.title} | ${currentLang === "en" ? "Rawdah Alzuwayhiri" : "روضه الزويهري"}`;
 
   const topBar = document.createElement("div");
   topBar.className = "details-top-bar";
