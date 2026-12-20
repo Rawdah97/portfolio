@@ -248,5 +248,45 @@
 
   <script src="projects.js"></script>
   <script src="script.js"></script>
+
+  <script>
+  const welcomeScreen = document.getElementById('welcome-screen');
+  const skipBtn = document.getElementById('skip-btn');
+  const scrollIndicator = document.querySelector('.scroll-indicator');
+
+  let isClosed = false;
+
+  function closeWelcomeScreen() {
+    if (isClosed) return;
+    isClosed = true;
+    welcomeScreen.classList.add('hidden');
+    document.body.style.overflow = 'auto';
+  }
+
+  // منع التمرير أثناء عرض الصفحة الترحيبية
+  document.body.style.overflow = 'hidden';
+
+  // اختفاء تلقائي بعد 4 ثوانٍ (4000 مللي ثانية)
+  const autoHideTimer = setTimeout(closeWelcomeScreen, 4000);
+
+  // عند الضغط على زر "تخطي"
+  skipBtn.addEventListener('click', () => {
+    clearTimeout(autoHideTimer);
+    closeWelcomeScreen();
+  });
+
+  // عند الضغط على أيقونة الماوس أو التمرير للأسفل
+  scrollIndicator.addEventListener('click', () => {
+    clearTimeout(autoHideTimer);
+    closeWelcomeScreen();
+  });
+
+  window.addEventListener('wheel', () => {
+    if (!isClosed) {
+      clearTimeout(autoHideTimer);
+      closeWelcomeScreen();
+    }
+  }, { once: true });
+</script>
 </body>
 </html>
