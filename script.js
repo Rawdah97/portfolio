@@ -379,3 +379,78 @@ if (menuBtn && navLinks) {
     link.addEventListener("click", () => navLinks.classList.remove("open"));
   });
 }
+
+(() => {
+  const DURATION_MS = 4000;
+  const splash = document.getElementById('rz-splash');
+  const skipBtn = document.getElementById('rz-skip-btn');
+  const fill = document.getElementById('rz-progress-fill');
+  const canvas = document.getElementById('rz-particles');
+
+  if (!splash) return;
+
+  const prevOverflow = document.body.style.overflow;
+  document.body.style.overflow = 'hidden';
+
+  let closed = false;
+  let rafId = 0;
+
+  const closeSplash = () => {
+    if (closed) return;
+    closed = true;
+    clearTimeout(timer);
+    cancelAnimationFrame(rafId);
+    splash.classList.add('is-leaving');
+    document.body.style.overflow = prevOverflow || '';
+    setTimeout(() => splash.remove(), 800);
+  };
+
+  requestAnimationFrame(() => {
+    if (fill) {
+      fill.style.transitionDuration = `${DURATION_MS}ms`;
+      fill.style.width = '100%';
+    }
+  });
+
+  const timer = setTimeout(closeSplash, DURATION_MS);
+
+  skipBtn?.addEventListener('click', closeSplash);
+  window.addEventListener('wheel', closeSplash, { passive: true, once: true });
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' || e.key === 'Enter') closeSplash();
+  });
+
+  const ctx = canvas?.getContext('2d');
+  if (ctx) {
+    const resize = () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    };
+    resize();
+    window.addEventListener('resize', resize);
+
+    const dots = Array.from({ length: 42 }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 2 + 0.6,
+      vx: (Math.random() - 0.5) * 0.35,
+      vy: (Math.random() - 0.5) * 0.35,
+      a: Math.random() * 0.55 + 0.2,
+    }));
+
+    const draw = () => {
+      if (closed) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const d of dots) {
+        d.x = (d.x + d.vx + canvas.width) % canvas.width;
+        d.y = (d.y + d.vy + canvas.height) % canvas.height;
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(125, 211, 252, ${d.a})`;
+        ctx.fill();
+      }
+      rafId = requestAnimationFrame(draw);
+    };
+    draw();
+  }
+})();
