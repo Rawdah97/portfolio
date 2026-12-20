@@ -302,6 +302,12 @@
   .rz-portal-wrap { width: 126px; height: 184px; }
   .rz-skip { bottom: 20px; left: 20px; }
 }
+.rz-skip:active,
+.rz-skip.is-pressed {
+  transform: scale(0.94);
+  background: rgba(56, 189, 248, 0.25);
+  border-color: #7dd3fc;
+}
 :root {
   --bg-main: #0f172a;
   --bg-card: #1e293b;
@@ -1133,3 +1139,4 @@ body {
   color: var(--btn-text);
   border-color: var(--accent);
 }
+
