@@ -1,8 +1,8 @@
 // 1. قاموس الترجمة العربية والإنجليزية
 const translations = {
   ar: {
-    pageTitle: "بورتفوليو | روضة الزويهري",
-    detailPageTitle: "تفاصيل المشروع | روضة الزويهري",
+    pageTitle: "بورتفوليو | روضه الزويهري",
+    detailPageTitle: "تفاصيل المشروع | روضه الزويهري",
     langBtn: "English",
     navHome: "الرئيسية",
     navAbout: "نبذة عني",
@@ -12,7 +12,7 @@ const translations = {
     navContact: "تواصل معي",
     welcomePill: "مرحباً بك في عالمي",
     greeting: "أهلاً، أنا",
-    heroName: "روضة الزويهري",
+    heroName: "روضه الزويهري",
     roleTitle: "مبرمجة وعلوم حاسب آلي",
     heroDesc: "شغوفة بالبرمجة وتصميم واجهات وتجربة المستخدم (UI/UX) اشارك هنا اول مشاريعي وتجاربي التطبيقية في هذا المجال",
     btnProjects: "شاهد أعمالي ←",
@@ -53,7 +53,7 @@ const translations = {
     contactTitle: "تواصل معي",
     contactDesc: "يسعدني تواصلكم وأرحب دائماً بالأفكار الجديدة والتجارب الملهمة",
     btnEmail: "البريد الإلكتروني",
-    footerText: "©️ 2026 روضة الزويهري — جميع الحقوق محفوظة"
+    footerText: "©️ 2026 روضه الزويهري — جميع الحقوق محفوظة"
   },
   en: {
     pageTitle: "Portfolio | Rawdah Alzuwayhiri",
