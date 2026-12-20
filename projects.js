@@ -8,7 +8,7 @@ const projectsData = [
     descriptionEn: "UI/UX design for a career and employment platform in Figma with interactive prototypes and clear screen hierarchy.",
     details: "يركز المشروع على تسهيل رحلة الباحث عن عمل عبر مسارات واضحة، شاشات منظمة في Figma، وتجربة مستخدم مريحة تدعم الوضوح وسرعة الوصول.",
     detailsEn: "Focuses on streamlining the job seeker journey with clear user flows, structured screens in Figma, and an intuitive experience.",
-    image: "images/masaa-preview.png",
+    image: "images/masaa.png",
     category: "UI/UX",
     categoryLabelEn: "UI/UX",
     tags: "Figma • UI/UX",
